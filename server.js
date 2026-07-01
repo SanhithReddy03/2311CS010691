@@ -1,15 +1,13 @@
 const express = require("express");
-const logger = require("./middleware/logger");
 
 const app = express();
 
 app.use(express.json());
-app.use(logger);
 
-app.use("/api", require("./routes/scheduler"));
+app.use("/notifications", require("./routes/notifications"));
 
-const PORT = 5000;
+const PORT = 5001;
 
 app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
+    console.log(`Notification Server running on port ${PORT}`);
 });
